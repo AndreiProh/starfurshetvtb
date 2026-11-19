@@ -17,7 +17,7 @@
 }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: auto !important
 }
 
 body {
@@ -1686,6 +1686,7 @@ textarea {
 .header-cart-label {
     font-size: 13px;
     font-weight: 700;
+    color: #e5c69b;
 }
 
 .header-cart .cart-count {
@@ -1844,8 +1845,8 @@ textarea {
 }
 
 .header-logo-img {
-    width: 62px;
-    height: 62px;
+    width: 100px;
+    height: 100px;
     object-fit: contain;
     display: block;
 }
@@ -2151,6 +2152,7 @@ textarea {
 }
 
 .footer-container {
+    position: relative;
     max-width: 1200px;
     width: calc(100% - 40px);
     margin: 0 auto;
@@ -2232,6 +2234,15 @@ textarea {
     color: #938b82;
     font-size: 12px;
     margin: 0;
+}
+.footer-admin-link {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    width: 100px;
+    height: 16px;
+    opacity: 0;
+    z-index: 2;
 }
 
 /* Планшеты */

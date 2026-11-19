@@ -72,10 +72,6 @@
           <span class="cart-count" id="cart-count" aria-live="polite" hidden>0</span>
         </a>
         {% endif %}
-
-        <a class="header-admin" href="{{ url_for('admin_login') }}">
-          Для администратора
-        </a>
       </div>
     </nav>
   </header>
@@ -145,7 +141,10 @@
         </div>
 
       </div>
-
+      <a class="footer-admin-link" href="{{ url_for('admin_login') }}"
+        aria-label="Вход администратора"
+        title="Вход администратора">
+      </a>
       <div class="footer-bottom">
         <p>© 2026 STAR FURSHET. Все права защищены.</p>
         <p>Витебск, Беларусь</p>
