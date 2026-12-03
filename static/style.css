@@ -115,6 +115,8 @@ nav .header-cart {
     display: none
 }
 
+
+
 .container {
     max-width: 1180px;
     margin: 0 auto;
@@ -863,7 +865,7 @@ textarea {
     }
 
     .brand {
-        font-size: 19px
+        font-size: 8px
     }
 
     nav {
@@ -1597,7 +1599,11 @@ textarea {
 }
 
 
-/* Основная шапка сайта */
+
+/* =====================================
+   ОСНОВНАЯ ШАПКА
+===================================== */
+
 .site-header {
     position: sticky;
     top: 0;
@@ -1623,6 +1629,29 @@ textarea {
     box-sizing: border-box;
 }
 
+/* Логотип */
+
+.header-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    color: #e5c69b;
+    text-decoration: none;
+}
+
+.header-logo-img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Основная навигация */
+
 .header-menu {
     display: flex;
     align-items: center;
@@ -1644,6 +1673,87 @@ textarea {
     color: #d6b98f;
 }
 
+/* Выпадающие пункты */
+
+.header-menu-item {
+    position: relative;
+}
+
+.header-menu-trigger {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #d8d0c5;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.header-menu-trigger:hover,
+.header-menu-trigger:focus-visible {
+    color: #d6b98f;
+}
+
+.submenu-arrow {
+    font-size: 14px;
+    transition: transform 0.2s ease;
+}
+
+.header-menu-item.is-open .submenu-arrow {
+    transform: rotate(180deg);
+}
+
+/* Выпадающие списки на компьютере */
+
+.header-submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    padding: 8px;
+    background: #302b26;
+    border: 1px solid #51483f;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    z-index: 1100;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.header-menu-item:hover > .header-submenu,
+.header-menu-item:focus-within > .header-submenu,
+.header-menu-item.is-open > .header-submenu {
+    display: flex;
+}
+
+.header-submenu a {
+    display: block;
+    padding: 10px 12px;
+    color: #e5c69b;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 6px;
+}
+
+.header-submenu a:hover,
+.header-submenu a:focus {
+    background: #40382f;
+    color: #fff;
+}
+
+.submenu-divider {
+    height: 1px;
+    margin: 5px 8px;
+    background: #51483f;
+}
+
+/* Корзина и действия */
+
 .header-actions {
     display: flex;
     align-items: center;
@@ -1660,7 +1770,7 @@ textarea {
     gap: 8px;
     min-height: 42px;
     padding: 8px 12px;
-    color: #ffffff;
+    color: #fff;
     text-decoration: none;
     border: 1px solid #51483f;
     border-radius: 12px;
@@ -1711,34 +1821,44 @@ textarea {
     display: none;
 }
 
+/* Кнопка гамбургера */
+
 .header-menu-toggle {
     display: none;
 }
 
-/* Мобильная шапка */
+/* =====================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+===================================== */
+
 @media (max-width: 700px) {
-    
+
     .header-navigation {
         position: relative;
         min-height: 62px;
+        width: 100%;
         padding: 9px 14px;
         display: flex;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
+        box-sizing: border-box;
     }
 
+    /* Гамбургер */
 
     .header-menu-toggle {
-        flex-shrink: 0;
+        order: 1;
+        display: flex;
+        flex: 0 0 44px;
         width: 44px;
         height: 42px;
-        display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 5px;
+        margin: 0 auto 0 0;
         padding: 8px;
         border: 1px solid #51483f;
         border-radius: 11px;
@@ -1767,49 +1887,117 @@ textarea {
         transform: translateY(-7px) rotate(-45deg);
     }
 
+    /* Мобильная навигация */
+
     .header-menu {
         display: none;
         position: absolute;
-        top: calc(100% + 1px);
+        top: 100%;
         left: 0;
         right: 0;
+        z-index: 1001;
+        width: 100%;
+        margin: 0;
         padding: 8px 16px 14px;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
+        box-sizing: border-box;
         background: #24211e;
         border-bottom: 1px solid #51483f;
         box-shadow: 0 8px 14px rgba(0, 0, 0, 0.18);
-        margin-left: auto;
     }
 
     .header-menu.is-open {
         display: flex;
     }
 
-    .header-menu a {
+    /* Обычные пункты навигации */
+
+    .header-menu > a {
+        display: block;
+        width: 100%;
         padding: 13px 4px;
-        border-bottom: 1px solid #403a34;
+        box-sizing: border-box;
         font-size: 14px;
+        border-bottom: 1px solid #403a34;
     }
 
-    .header-menu a:last-child {
+    .header-menu > a:last-child {
         border-bottom: 0;
     }
 
-    
-    .header-actions {
-        margin-left: auto;
+    /* Пункты Меню и Контакты */
+
+    .header-menu-item {
         display: flex;
+        flex-direction: column;
+        width: 100%;
+        box-sizing: border-box;
+        border-bottom: 1px solid #403a34;
+    }
+
+    .header-menu-item > .header-menu-trigger {
+        display: block;
+        width: 100%;
+        padding: 13px 4px;
+        box-sizing: border-box;
+        text-align: left;
+        font-size: 14px;
+        border: 0;
+    }
+
+    /* Выпадающие списки на телефоне */
+
+    .header-menu-item:hover > .header-submenu,
+    .header-menu-item:focus-within > .header-submenu {
+        display: none;
+    }
+
+    .header-menu-item.is-open > .header-submenu {
+        display: flex;
+        position: static;
+        width: 100%;
+        min-width: 0;
+        padding: 0 0 8px 12px;
+        flex-direction: column;
+        gap: 0;
+        box-sizing: border-box;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .header-menu-item.is-open > .header-submenu a {
+        display: block;
+        width: 100%;
+        padding: 11px 8px;
+        box-sizing: border-box;
+        font-size: 13px;
+        border-bottom: 1px solid #403a34;
+        border-radius: 0;
+    }
+
+    .header-menu-item.is-open > .header-submenu a:last-child {
+        border-bottom: 0;
+    }
+
+    /* Корзина и действия */
+
+    .header-actions {
+        order: 3;
+        display: flex;
+        flex: 0 0 auto;
         align-items: center;
         justify-content: flex-end;
         gap: 10px;
+        margin: 0 0 0 auto;
     }
 
-
     .header-cart {
-        min-height: 42px;
         width: 46px;
+        min-height: 42px;
         padding: 8px;
     }
 
@@ -1823,81 +2011,41 @@ textarea {
     }
 
     .header-admin {
+        max-width: 86px;
         font-size: 11px;
         white-space: normal;
         text-align: right;
-        max-width: 86px;
-    }
-}
-
-/* Логотип в шапке */
-
-.header-brand {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-start;
-    flex-shrink: 0;
-    margin: 0;
-    padding: 0;
-    text-decoration: none;
-    margin-right: 0;
-    margin-left: 0;
-}
-
-.header-logo-img {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
-    display: block;
-}
-
-
-@media (max-width: 700px) {
-    header.site-header .header-navigation {
-        display: flex !important;
-        flex-direction: row !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-        padding: 9px 14px !important;
-        gap: 10px !important;
     }
 
-    header.site-header .header-menu-toggle {
-        display: flex !important;
-        order: 1 !important;
-        flex: 0 0 44px !important;
-        margin: 0 auto 0 0 !important;
-    }
-
-    header.site-header .header-actions {
-        display: flex !important;
-        order: 2 !important;
-        flex: 0 0 auto !important;
-        margin: 0 0 0 auto !important;
-        justify-content: flex-end !important;
-    }
-
-    header.site-header .header-menu {
-        position: absolute !important;
-        top: 100% !important;
-        left: 0 !important;
-        right: 0 !important;
-    }
+    /* Логотип на мобильном скрыт */
 
     .header-brand {
-        display: none;
-        font-size: 17px;
-        gap: 4px;
-        margin: auto;
+        order: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 7px;
+        margin-right: auto;
+        min-width: 0;
+        text-decoration: none;
     }
 
     .header-logo-img {
-        width: 34px;
-        height: 34px;
+        width: 80px;
+        height: 80px;
+        flex-shrink: 0;
+    }
+
+    .header-brand-name {
+    display: inline-block;
+    color: #e5c69b;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
     }
 }
+
 
 
 .gallery-grid {

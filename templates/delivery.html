@@ -2,6 +2,26 @@
 {% extends "base.html" %}
 {% block title %}Доставка и оплата — Star Furshet, Витебск{% endblock %}
 {% block description %}Информация о доставке и оплате заказов Star Furshet в Витебске. Условия получения заказов и способы оплаты.{% endblock %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://starfurshetvtb.of.by/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Доставка и оплата",
+      "item": "https://starfurshetvtb.of.by/delivery"
+    }
+  ]
+}
+</script>
 {% block content %}
 <section class="delivery-page">
     <div class="delivery-heading">

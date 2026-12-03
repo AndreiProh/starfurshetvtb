@@ -283,6 +283,16 @@ def load_products():
             app.logger.warning("Skipping invalid product row: %r", item)
     return products
 
+@app.context_processor
+def inject_menu_categories():
+    products = load_products()
+    categories = sorted({
+        product["category"]
+        for product in products
+        if product.get("category")
+    })
+    return {"menu_categories": categories}
+
 def read_catalog_all():
     try:
         with CATALOG_PATH.open("r", encoding="utf-8") as f:

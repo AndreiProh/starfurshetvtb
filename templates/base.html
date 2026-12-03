@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png"
-      href="{{ url_for('static', filename='images/favicon.png') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
   <title>{% block title %}Кейтеринг и фуршеты в Витебске — Star Furshet{% endblock %}</title>
-  <meta name="description" content="{% block description %}Кейтеринг, организация свадеб и фуршетов, праздничные мероприятия, полуфабрикаты и доставка готовых блюд в Витебске от Star Furshet.{% endblock %}">
+  <meta name="description"
+    content="{% block description %}Кейтеринг, организация свадеб и фуршетов, праздничные мероприятия, полуфабрикаты и доставка готовых блюд в Витебске от Star Furshet.{% endblock %}">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,6 +44,7 @@
     <nav class="header-navigation" aria-label="Основная навигация">
       <a href="{{ url_for('index') }}" class="header-brand">
         <img src="{{ url_for('static', filename='images/logo.png') }}" alt="STAR FURSHET" class="header-logo-img">
+        <span class="header-brand-name">star_furshet_vtb</span>
       </a>
       <button class="header-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"
         aria-controls="header-menu">
@@ -54,8 +55,40 @@
 
       <div class="header-menu" id="header-menu">
         <a href="{{ url_for('index') }}#about">О нас</a>
-        <a href="{{ url_for('index') }}#order-form">Меню</a>
-        <a href="{{ url_for('index') }}#contacts">Контакты</a>
+        <div class="header-menu-item">
+          <button class="header-menu-trigger" type="button" aria-expanded="false" aria-controls="header-submenu">
+            Меню
+          </button>
+
+          <div class="header-submenu" id="header-submenu">
+            <a href="{{ url_for('static', filename='banquet-menu.pdf') }}" target="_blank" rel="noopener noreferrer">
+              Банкетное меню
+            </a>
+            {% for category in menu_categories %}
+            <a href="{{ url_for('index', category=category) }}#order-form">
+              {{ category }}
+            </a>
+            {% endfor %}
+
+          </div>
+        </div>
+        <div class="header-menu-item">
+          <button class="header-menu-trigger" type="button" aria-expanded="false"
+            aria-controls="header-contacts-submenu">
+            Контакты
+          </button>
+
+          <div class="header-submenu" id="header-contacts-submenu">
+            <a href="tel:+375336202284" class="hero-contact">
+              <span>+375 (33) 620-22-84</span>
+            </a>
+
+            <a href="https://www.instagram.com/star_furshet_vtb/" target="_blank" rel="noopener noreferrer"
+              class="hero-contact">
+              <span>STAR_FURSHET_VTB</span>
+            </a>
+          </div>
+        </div>
         <a href="{{ url_for('index') }}delivery">Доставка и оплата</a>
         <a href="{{ url_for('index') }}#gallery">Галерея</a>
       </div>
@@ -96,8 +129,8 @@
             <span>STAR_FURSHET_VTB</span>
           </a>
           <p>
-            Кейтеринг, фуршеты, доставка готовых блюд и полуфабрикаты.
-            Работаем в Витебске и по всей Витебской области.
+            Кейтеринг, фуршеты, банкеты, доставка готовых блюд и полуфабрикатов.
+            Работаем в Витебске и Витебской области.
             Создаём вкусные впечатления для праздников и повседневной жизни.
           </p>
         </div>
@@ -106,7 +139,25 @@
         <div class="footer-column">
           <h3>НАВИГАЦИЯ</h3>
           <a href="{{ url_for('index') }}#about">О нас</a>
-          <a href="{{ url_for('index') }}#menu">Меню</a>
+          <div class="header-menu-item">
+            <button class="header-menu-trigger" type="button">
+              Меню
+            </button>
+
+            <div class="header-submenu">
+              {% for category in menu_categories %}
+              <a href="{{ url_for('index', category=category) }}#order-form">
+                {{ category }}
+              </a>
+              {% endfor %}
+
+              <div class="submenu-divider"></div>
+
+              <a href="{{ url_for('static', filename='banquet-menu.pdf') }}" target="_blank" rel="noopener noreferrer">
+                Банкетное меню
+              </a>
+            </div>
+          </div>
           <a href="{{ url_for('index') }}#contacts">Контакты</a>
           <a href="{{ url_for('index') }}delivery">Доставка и оплата</a>
           <a href="{{ url_for('index') }}#gallery">Галерея</a>
@@ -117,7 +168,7 @@
           <h3>КОНТАКТЫ</h3>
           <a href="tel:+375336202284">+375 (33) 620-22-84</a>
           <a href="praharenka90@mail.ru">praharenka90@mail.ru</a>
-          <p>Витебск, Беларусь</p>
+          <p>Республика Беларусь, г. Витебск, ул. Богатырёва, д.38, к.4, кв. 12</p>
           <p>Обслуживание по всей Витебской области</p>
           <a href="https://www.instagram.com/star_furshet_vtb/" target="_blank" rel="noopener noreferrer"
             class="hero-contact">
@@ -136,13 +187,13 @@
           <p class="footer-owner">ИП Прохоренко А.Н. </p>
           <p>УНП 391946451</p>
           <p>Адрес самовывоза:</p>
-          <p>г. Витебск, пр-т Строителей, д. 3 (ТЦ "Планета")</p>
+          <p>г. Витебск, пр-т Строителей, д. 3
+            (ТЦ "Планета")</p>
 
         </div>
 
       </div>
-      <a class="footer-admin-link" href="{{ url_for('admin_login') }}"
-        aria-label="Вход администратора"
+      <a class="footer-admin-link" href="{{ url_for('admin_login') }}" aria-label="Вход администратора"
         title="Вход администратора">
       </a>
       <div class="footer-bottom">
@@ -154,48 +205,137 @@
   </footer>
 
 
+
+
+
+
+
+
   <script>
     (function () {
-      function initHeaderMenu() {
-        const toggle = document.querySelector(".header-menu-toggle");
-        const menu = document.getElementById("header-menu");
+      const toggle = document.querySelector(".header-menu-toggle");
+      const menu = document.getElementById("header-menu");
 
-        if (!toggle || !menu || toggle.dataset.menuReady === "true") {
+      if (!toggle || !menu) return;
+
+      // Закрытие всех выпадающих списков
+      function closeDropdowns() {
+        menu.querySelectorAll(".header-menu-item").forEach(function (item) {
+          item.classList.remove("is-open");
+
+          const button = item.querySelector(".header-menu-trigger");
+
+          if (button) {
+            button.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      // Открытие и закрытие мобильного меню
+      toggle.addEventListener("click", function () {
+        const isOpen = menu.classList.toggle("is-open");
+
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.setAttribute(
+          "aria-label",
+          isOpen ? "Закрыть меню" : "Открыть меню"
+        );
+
+        if (!isOpen) {
+          closeDropdowns();
+        }
+      });
+
+      // Обработка всех выпадающих пунктов
+      // Обработка выпадающего меню в шапке
+      menu.addEventListener("click", function (event) {
+        const button = event.target.closest(".header-menu-trigger");
+
+        if (!button || !menu.contains(button)) return;
+
+        // В мобильном футере переход к каталогу вместо раскрытия списка
+        if (
+          button.closest(".footer-column") &&
+          window.matchMedia("(max-width: 550px)").matches
+        ) {
+          window.location.href = "{{ url_for('index') }}#order-form";
           return;
         }
 
-        toggle.dataset.menuReady = "true";
+        event.preventDefault();
+        event.stopPropagation();
 
-        toggle.addEventListener("click", function (event) {
-          event.preventDefault();
+        const menuItem = button.closest(".header-menu-item");
 
-          const isOpen = menu.classList.toggle("is-open");
+        if (!menuItem) return;
 
-          toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-          toggle.setAttribute(
-            "aria-label",
-            isOpen ? "Закрыть меню" : "Открыть меню"
-          );
+        const isOpen = !menuItem.classList.contains("is-open");
+
+        closeDropdowns();
+
+        if (isOpen) {
+          menuItem.classList.add("is-open");
+          button.setAttribute("aria-expanded", "true");
+        }
+
+      });
+
+      // Закрытие выпадающих списков при клике снаружи
+      document.addEventListener("click", function (event) {
+        if (!menu.contains(event.target)) {
+          closeDropdowns();
+        }
+      });
+
+      // Закрытие мобильного меню после перехода по ссылке
+      menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          menu.classList.remove("is-open");
+
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-label", "Открыть меню");
+
+          closeDropdowns();
         });
+      });
 
-        menu.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            menu.classList.remove("is-open");
-            toggle.setAttribute("aria-expanded", "false");
-            toggle.setAttribute("aria-label", "Открыть меню");
+      // Выбор категории из параметра URL
+      const params = new URLSearchParams(window.location.search);
+      const selectedCategory = params.get("category");
+      const categorySelect = document.getElementById("category");
+
+      if (selectedCategory && categorySelect) {
+        categorySelect.value = selectedCategory;
+        categorySelect.dispatchEvent(
+          new Event("change", { bubbles: true })
+        );
+      }
+      // Мобильное меню в футере: переход к каталогу
+      function initFooterMenuLink() {
+        document.querySelectorAll(".footer-column .header-menu-trigger").forEach(function (button) {
+          if (button.dataset.footerMobileReady === "true") return;
+          button.dataset.footerMobileReady = "true";
+
+          button.addEventListener("click", function (event) {
+            if (window.matchMedia("(max-width: 550px)").matches) {
+              event.preventDefault();
+              window.location.href = "{{ url_for('index') }}#order-form";
+            }
           });
         });
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initHeaderMenu);
+        document.addEventListener("DOMContentLoaded", initFooterMenuLink);
       } else {
-        initHeaderMenu();
+        initFooterMenuLink();
       }
     })();
   </script>
 
   {% block scripts %}{% endblock %}
+
+
 </body>
 
 </html>
